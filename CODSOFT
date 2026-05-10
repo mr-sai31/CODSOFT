@@ -1,0 +1,6 @@
+from sklearn . feature_extraction . text import TfidfVectorizer from sklearnfrom sklearn. linear_model import LogisticRegressionfrom pipeline import Pipeline
+
+from sklearn.model_selection import train_test_split from sklearn.metrics import classification_report #  1. Prepare Data (Sample data) # X = movie_plots (List of strings) # y = genres (List of labels) 2. Create the Pipeline model_pipeline = Pipeline([ ('tfidf', TfidfVectorizer(stop_words='english', max_features=5000)), ('clf', LogisticRegression(solver='liblinear')) ]) #  3. Fit and Predict
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2) model_pipeline.fit(X_train, y_train) predictions = model_pipeline.predict(X_test) 
+
+print(classification_report(y_test,predictions))
